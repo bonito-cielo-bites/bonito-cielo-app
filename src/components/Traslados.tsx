@@ -41,7 +41,7 @@ export function Traslados({ inventario, setInventario, notificar }: TrasladosPro
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 max-w-2xl mx-auto overflow-hidden">
       <div className="bg-gray-50 border-b border-gray-200 p-6 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
-        <div className="w-12 h-12 rounded-full bg-white border-2 border-[#bda9e5] flex items-center justify-center text-[#5879d8] mb-4 sm:mb-0 sm:mr-4 shrink-0 shadow-sm">
+        <div className="w-12 h-12 rounded-full bg-white border-2 border-brand-lilac flex items-center justify-center text-brand-blue mb-4 sm:mb-0 sm:mr-4 shrink-0 shadow-sm">
           <ArrowRightLeft size={24} />
         </div>
         <div>
@@ -63,7 +63,7 @@ export function Traslados({ inventario, setInventario, notificar }: TrasladosPro
             ))}
           </select>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#5879d8]/5 p-5 rounded-xl border border-[#5879d8]/20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-brand-blue/5 p-5 rounded-xl border border-brand-blue/20">
           <div>
             <label className="block text-sm font-bold text-gray-700 mb-2">2. Cantidad a enviar:</label>
             <input
@@ -88,7 +88,7 @@ export function Traslados({ inventario, setInventario, notificar }: TrasladosPro
             </select>
           </div>
         </div>
-        <button type="submit" disabled={!loteSeleccionado} className="w-full bg-[#5879d8] disabled:bg-gray-300 hover:bg-[#4361b0] text-white font-bold py-4 rounded-xl transition-colors flex justify-center items-center mt-4 shadow-md text-lg">
+        <button type="submit" disabled={!loteSeleccionado} className="w-full bg-brand-blue disabled:bg-gray-300 hover:bg-brand-blueDark text-white font-bold py-4 rounded-xl transition-colors flex justify-center items-center mt-4 shadow-md text-lg">
           <ArrowRightLeft size={20} className="mr-2" /> Ejecutar Traslado
         </button>
       </form>

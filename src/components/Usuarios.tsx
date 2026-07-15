@@ -47,12 +47,12 @@ export function Usuarios({ usuarios, setUsuarios, notificar, currentUser }: Usua
     <div className="space-y-6">
       <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-gray-100">
         <h3 className="text-xl font-bold text-gray-800">Gestión de Usuarios</h3>
-        <button onClick={() => setShowForm(!showForm)} className="bg-[#5879d8] hover:bg-[#4361b0] text-white px-4 py-2 rounded-lg flex items-center transition-colors">
+        <button onClick={() => setShowForm(!showForm)} className="bg-brand-blue hover:bg-brand-blueDark text-white px-4 py-2 rounded-lg flex items-center transition-colors">
           <UserPlus size={18} className="md:mr-2" /> <span className="hidden md:inline">Nuevo Usuario</span>
         </button>
       </div>
       {showForm && (
-        <form onSubmit={registrarUsuario} className="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#e2a9ef] grid grid-cols-1 md:grid-cols-2 gap-4 animate-fade-in-down">
+        <form onSubmit={registrarUsuario} className="bg-white p-6 rounded-xl shadow-md border-t-4 border-brand-pink grid grid-cols-1 md:grid-cols-2 gap-4 animate-fade-in-down">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nombre / Sede</label>
             <input type="text" required className="w-full border-gray-300 rounded-lg p-2.5 border" value={nuevoUser.nombre} onChange={(e) => setNuevoUser({ ...nuevoUser, nombre: e.target.value })} />
@@ -80,7 +80,7 @@ export function Usuarios({ usuarios, setUsuarios, notificar, currentUser }: Usua
             <button type="button" onClick={() => setShowForm(false)} className="bg-gray-100 text-gray-600 font-bold py-2 px-6 rounded-lg">
               Cancelar
             </button>
-            <button type="submit" className="bg-[#e24c04] hover:bg-[#c44203] text-white font-bold py-2 px-6 rounded-lg">
+            <button type="submit" className="bg-brand-orange hover:bg-brand-orangeDark text-white font-bold py-2 px-6 rounded-lg">
               Crear Acceso
             </button>
           </div>
@@ -89,9 +89,9 @@ export function Usuarios({ usuarios, setUsuarios, notificar, currentUser }: Usua
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {usuarios.map((u) => (
           <div key={u.id} className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col relative overflow-hidden">
-            <div className={`absolute top-0 right-0 w-2 h-full ${u.role === 'admin' ? 'bg-[#5879d8]' : 'bg-[#bda9e5]'}`}></div>
+            <div className={`absolute top-0 right-0 w-2 h-full ${u.role === 'admin' ? 'bg-brand-blue' : 'bg-brand-lilac'}`}></div>
             <div className="flex items-center mb-4">
-              <div className={`w-12 h-12 rounded-full flex items-center justify-center mr-4 ${u.role === 'admin' ? 'bg-[#5879d8]/10 text-[#5879d8]' : 'bg-[#bda9e5]/20 text-[#bda9e5]'}`}>
+              <div className={`w-12 h-12 rounded-full flex items-center justify-center mr-4 ${u.role === 'admin' ? 'bg-brand-blue/10 text-brand-blue' : 'bg-brand-lilac/20 text-brand-lilac'}`}>
                 {u.role === 'admin' ? <Shield size={24} /> : <User size={24} />}
               </div>
               <div>
@@ -100,7 +100,7 @@ export function Usuarios({ usuarios, setUsuarios, notificar, currentUser }: Usua
               </div>
             </div>
             <div className="mt-auto pt-4 border-t border-gray-50 flex justify-between items-center">
-              <span className={`text-xs font-bold px-2.5 py-1 rounded-md ${u.role === 'admin' ? 'bg-[#5879d8] text-white' : 'bg-gray-100 text-gray-600'}`}>
+              <span className={`text-xs font-bold px-2.5 py-1 rounded-md ${u.role === 'admin' ? 'bg-brand-blue text-white' : 'bg-gray-100 text-gray-600'}`}>
                 {u.role === 'admin' ? 'Administrador' : 'Operario'}
               </span>
               <button onClick={() => eliminarUsuario(u.id)} className="text-red-400 hover:text-red-600 text-sm font-medium">

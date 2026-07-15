@@ -82,7 +82,7 @@ export function Inventario({ inventario, setInventario, notificar }: InventarioP
     <div className="space-y-8">
       <div>
         <div className="flex items-center mb-4">
-          <BarChart3 size={24} className="text-[#e24c04] mr-2" />
+          <BarChart3 size={24} className="text-brand-orange mr-2" />
           <h3 className="text-xl font-bold text-gray-800">Resumen General por Sede</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -91,8 +91,8 @@ export function Inventario({ inventario, setInventario, notificar }: InventarioP
               <div className="absolute top-0 right-0 p-2 opacity-5">
                 <Package size={80} />
               </div>
-              <h4 className="font-bold text-[#5879d8] text-lg mb-3 border-b border-gray-100 pb-2 flex justify-between">
-                {s.punto} <span className="text-xs bg-[#5879d8]/10 text-[#5879d8] px-2 py-1 rounded-full font-bold">Total: {s.total}</span>
+              <h4 className="font-bold text-brand-blue text-lg mb-3 border-b border-gray-100 pb-2 flex justify-between">
+                {s.punto} <span className="text-xs bg-brand-blue/10 text-brand-blue px-2 py-1 rounded-full font-bold">Total: {s.total}</span>
               </h4>
               <div className="space-y-2 text-sm text-gray-600 relative z-10">
                 <div className="flex justify-between items-center">
@@ -108,12 +108,12 @@ export function Inventario({ inventario, setInventario, notificar }: InventarioP
                   <span className="font-bold bg-gray-100 px-2 py-0.5 rounded text-gray-800">{s.pandebonos_ant}</span>
                 </div>
                 <div className="flex justify-between items-center mt-3 pt-2 border-t border-dashed border-gray-200">
-                  <span className="truncate pr-2 text-[#e24c04] font-medium">Confitura Peq. (105ml):</span>
-                  <span className="font-bold bg-orange-50 text-[#e24c04] px-2 py-0.5 rounded">{s.confitura_105}</span>
+                  <span className="truncate pr-2 text-brand-orange font-medium">Confitura Peq. (105ml):</span>
+                  <span className="font-bold bg-orange-50 text-brand-orange px-2 py-0.5 rounded">{s.confitura_105}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="truncate pr-2 text-[#e24c04] font-medium">Confitura Gde. (140ml):</span>
-                  <span className="font-bold bg-orange-50 text-[#e24c04] px-2 py-0.5 rounded">{s.confitura_140}</span>
+                  <span className="truncate pr-2 text-brand-orange font-medium">Confitura Gde. (140ml):</span>
+                  <span className="font-bold bg-orange-50 text-brand-orange px-2 py-0.5 rounded">{s.confitura_140}</span>
                 </div>
               </div>
             </div>
@@ -124,18 +124,18 @@ export function Inventario({ inventario, setInventario, notificar }: InventarioP
         <div className="bg-gray-50 border-b border-gray-200 p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h3 className="text-xl font-bold text-gray-800 flex items-center">
-              <Package size={22} className="mr-2 text-[#5879d8]" /> Inventario Detallado por Lotes
+              <Package size={22} className="mr-2 text-brand-blue" /> Inventario Detallado por Lotes
             </h3>
             <p className="text-sm text-gray-500 mt-1.5 flex items-start sm:items-center">
-              <Info size={16} className="mr-1.5 shrink-0 mt-0.5 sm:mt-0 text-[#bda9e5]" /> Aquí ves el historial exacto. Usa el lápiz para corregir errores de digitación.
+              <Info size={16} className="mr-1.5 shrink-0 mt-0.5 sm:mt-0 text-brand-lilac" /> Aquí ves el historial exacto. Usa el lápiz para corregir errores de digitación.
             </p>
           </div>
-          <button onClick={() => setShowForm(!showForm)} className="w-full sm:w-auto bg-[#5879d8] hover:bg-[#4361b0] text-white px-5 py-2.5 rounded-lg flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+          <button onClick={() => setShowForm(!showForm)} className="w-full sm:w-auto bg-brand-blue hover:bg-brand-blueDark text-white px-5 py-2.5 rounded-lg flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
             <Plus size={18} className="mr-2" /> Ingresar Nuevo Lote
           </button>
         </div>
         {showForm && (
-          <form onSubmit={registrarProduccion} className="bg-[#bda9e5]/10 p-5 md:p-6 border-b border-[#bda9e5]/30 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 animate-fade-in-down">
+          <form onSubmit={registrarProduccion} className="bg-brand-lilac/10 p-5 md:p-6 border-b border-brand-lilac/30 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 animate-fade-in-down">
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1.5">Producto a ingresar</label>
               <select
@@ -183,7 +183,7 @@ export function Inventario({ inventario, setInventario, notificar }: InventarioP
               <input type="number" min={1} required className="w-full border-gray-300 rounded-lg p-2.5" value={nuevo.cantidad} onChange={(e) => setNuevo({ ...nuevo, cantidad: Number(e.target.value) })} />
             </div>
             <div className="md:col-span-3 flex justify-end mt-2">
-              <button type="submit" className="w-full sm:w-auto bg-[#e24c04] hover:bg-[#c44203] text-white font-bold py-3 px-8 rounded-lg shadow-md">
+              <button type="submit" className="w-full sm:w-auto bg-brand-orange hover:bg-brand-orangeDark text-white font-bold py-3 px-8 rounded-lg shadow-md">
                 Guardar Inventario
               </button>
             </div>
@@ -211,7 +211,7 @@ export function Inventario({ inventario, setInventario, notificar }: InventarioP
                 .map((item) => (
                   <tr key={item.id} className="hover:bg-blue-50/30 transition-colors">
                     <td className="p-4">
-                      <span className="font-bold text-[#5879d8] block">{item.producto}</span>
+                      <span className="font-bold text-brand-blue block">{item.producto}</span>
                       <span className="text-xs text-gray-500 font-medium">{item.presentacion}</span>
                     </td>
                     <td className="p-4">
@@ -220,15 +220,15 @@ export function Inventario({ inventario, setInventario, notificar }: InventarioP
                     {editId === item.id && editData ? (
                       <>
                         <td className="p-2">
-                          <input type="text" className="w-full border-2 border-[#5879d8] p-1.5 rounded focus:outline-none" value={editData.lote} onChange={(e) => setEditData({ ...editData, lote: e.target.value })} />
+                          <input type="text" className="w-full border-2 border-brand-blue p-1.5 rounded focus:outline-none" value={editData.lote} onChange={(e) => setEditData({ ...editData, lote: e.target.value })} />
                         </td>
                         <td className="p-2">
-                          <input type="date" className="w-full border-2 border-[#5879d8] p-1.5 rounded text-xs focus:outline-none" value={editData.vencimiento} onChange={(e) => setEditData({ ...editData, vencimiento: e.target.value })} />
+                          <input type="date" className="w-full border-2 border-brand-blue p-1.5 rounded text-xs focus:outline-none" value={editData.vencimiento} onChange={(e) => setEditData({ ...editData, vencimiento: e.target.value })} />
                         </td>
                         <td className="p-2">
                           <input
                             type="number"
-                            className="w-full border-2 border-[#5879d8] p-1.5 rounded text-center font-bold focus:outline-none"
+                            className="w-full border-2 border-brand-blue p-1.5 rounded text-center font-bold focus:outline-none"
                             value={editData.cantidad}
                             onChange={(e) => setEditData({ ...editData, cantidad: Number(e.target.value) })}
                           />
@@ -248,7 +248,7 @@ export function Inventario({ inventario, setInventario, notificar }: InventarioP
                         <td className="p-4 text-xs font-medium text-gray-600">{item.vencimiento}</td>
                         <td className="p-4 font-black text-gray-800 text-center text-lg">{item.cantidad}</td>
                         <td className="p-4 text-center">
-                          <button onClick={() => startEdit(item)} className="text-gray-400 hover:text-[#e24c04] transition-colors p-2 hover:bg-orange-50 rounded-md" title="Corregir datos de este lote">
+                          <button onClick={() => startEdit(item)} className="text-gray-400 hover:text-brand-orange transition-colors p-2 hover:bg-orange-50 rounded-md" title="Corregir datos de este lote">
                             <Edit2 size={18} />
                           </button>
                         </td>

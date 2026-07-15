@@ -110,20 +110,20 @@ export function Ventas({ inventario, setInventario, ventas, setVentas, notificar
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
       <div className="xl:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="p-5 md:p-6 border-b border-gray-100 bg-gray-50/50">
-          <h3 className="text-xl font-bold text-[#5879d8] flex items-center">
+          <h3 className="text-xl font-bold text-brand-blue flex items-center">
             <ShoppingBag size={24} className="mr-2" /> Nueva Venta
           </h3>
         </div>
         <form onSubmit={procesarVenta} className="p-5 md:p-6 space-y-6">
           <div className="space-y-4">
             <div className="flex items-center mb-4">
-              <span className="w-6 h-6 rounded-full bg-[#5879d8] text-white flex items-center justify-center text-xs font-bold mr-2">1</span>
+              <span className="w-6 h-6 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs font-bold mr-2">1</span>
               <h4 className="font-bold text-gray-700">Selección de Producto</h4>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Punto de Venta Actual</label>
-                <select className="w-full border-gray-300 rounded-lg p-2.5 bg-white border focus:ring-[#5879d8] shadow-sm" value={ubicacion} onChange={(e) => setUbicacion(e.target.value)}>
+                <select className="w-full border-gray-300 rounded-lg p-2.5 bg-white border focus:ring-brand-blue shadow-sm" value={ubicacion} onChange={(e) => setUbicacion(e.target.value)}>
                   {PUNTOS_DISTRIBUCION.map((p) => (
                     <option key={p} value={p}>
                       {p}
@@ -134,7 +134,7 @@ export function Ventas({ inventario, setInventario, ventas, setVentas, notificar
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Categoría de Producto</label>
                 <select
-                  className="w-full border-gray-300 rounded-lg p-2.5 bg-white border focus:ring-[#5879d8] shadow-sm font-bold text-[#5879d8]"
+                  className="w-full border-gray-300 rounded-lg p-2.5 bg-white border focus:ring-brand-blue shadow-sm font-bold text-brand-blue"
                   value={productoCat}
                   onChange={(e) => {
                     const cat = e.target.value as 'pandebonos' | 'confitura';
@@ -155,10 +155,10 @@ export function Ventas({ inventario, setInventario, ventas, setVentas, notificar
                     key={p.id}
                     type="button"
                     onClick={() => setPresentacionSel(p.id)}
-                    className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between h-full ${presentacionSel === p.id ? 'border-[#5879d8] bg-[#5879d8]/5 ring-2 ring-[#5879d8]/30 shadow-md' : 'border-gray-200 bg-white hover:border-[#bda9e5] hover:bg-gray-50'}`}
+                    className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between h-full ${presentacionSel === p.id ? 'border-brand-blue bg-brand-blue/5 ring-2 ring-brand-blue/30 shadow-md' : 'border-gray-200 bg-white hover:border-brand-lilac hover:bg-gray-50'}`}
                   >
                     <div className="font-bold text-gray-800 text-[15px] leading-tight mb-2">{p.nombre}</div>
-                    <div className="text-[#e24c04] font-black text-xl mt-auto">${p.precio.toLocaleString()}</div>
+                    <div className="text-brand-orange font-black text-xl mt-auto">${p.precio.toLocaleString()}</div>
                   </button>
                 ))}
               </div>
@@ -175,11 +175,11 @@ export function Ventas({ inventario, setInventario, ventas, setVentas, notificar
             </div>
           </div>
           <hr className="border-gray-100" />
-          <div className="space-y-4 bg-[#e2a9ef]/5 p-5 rounded-xl border border-[#e2a9ef]/30">
+          <div className="space-y-4 bg-brand-pink/5 p-5 rounded-xl border border-brand-pink/30">
             <div className="flex items-center mb-2 justify-between">
               <div className="flex items-center">
-                <span className="w-6 h-6 rounded-full bg-[#bda9e5] text-white flex items-center justify-center text-xs font-bold mr-2">2</span>
-                <h4 className="font-bold text-[#5879d8]">
+                <span className="w-6 h-6 rounded-full bg-brand-lilac text-white flex items-center justify-center text-xs font-bold mr-2">2</span>
+                <h4 className="font-bold text-brand-blue">
                   Datos del Cliente <span className="text-gray-400 font-normal text-xs ml-1">(Opcional para CRM)</span>
                 </h4>
               </div>
@@ -227,19 +227,19 @@ export function Ventas({ inventario, setInventario, ventas, setVentas, notificar
                     type="button"
                     key={m}
                     onClick={() => setMedioPago(m)}
-                    className={`flex-1 py-3 text-xs md:text-sm font-bold rounded-lg border transition-all ${medioPago === m ? 'bg-[#5879d8] text-white border-[#5879d8] shadow-md scale-[1.02]' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}
+                    className={`flex-1 py-3 text-xs md:text-sm font-bold rounded-lg border transition-all ${medioPago === m ? 'bg-brand-blue text-white border-brand-blue shadow-md scale-[1.02]' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}
                   >
                     {m}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="bg-[#bda9e5]/20 p-5 rounded-xl flex flex-col justify-center items-end border border-[#bda9e5]">
+            <div className="bg-brand-lilac/20 p-5 rounded-xl flex flex-col justify-center items-end border border-brand-lilac">
               <span className="text-sm text-gray-600 font-semibold mb-1">Total a cobrar:</span>
-              <span className="text-4xl font-black text-[#5879d8]">${(getPrecio() * cantidad).toLocaleString()}</span>
+              <span className="text-4xl font-black text-brand-blue">${(getPrecio() * cantidad).toLocaleString()}</span>
             </div>
           </div>
-          <button type="submit" className="w-full bg-[#e24c04] hover:bg-[#c44203] text-white font-bold py-4 rounded-xl transition-colors text-lg flex justify-center items-center shadow-lg mt-4">
+          <button type="submit" className="w-full bg-brand-orange hover:bg-brand-orangeDark text-white font-bold py-4 rounded-xl transition-colors text-lg flex justify-center items-center shadow-lg mt-4">
             <ShoppingBag size={20} className="mr-2" /> Confirmar e Imprimir Venta
           </button>
         </form>
@@ -257,7 +257,7 @@ export function Ventas({ inventario, setInventario, ventas, setVentas, notificar
             </div>
           ) : (
             ventas.map((v) => (
-              <div key={v.id} className="p-4 border-l-4 border-[#5879d8] bg-white rounded-r-lg shadow-sm text-sm relative group">
+              <div key={v.id} className="p-4 border-l-4 border-brand-blue bg-white rounded-r-lg shadow-sm text-sm relative group">
                 {isAdmin && (
                   <button onClick={() => anularVenta(v.id)} className="absolute top-2 right-2 text-gray-300 hover:text-red-500 transition-colors" title="Anular venta y devolver unidades">
                     <XCircle size={16} />
@@ -265,21 +265,21 @@ export function Ventas({ inventario, setInventario, ventas, setVentas, notificar
                 )}
                 <div className="font-bold text-gray-800 mb-1 pr-6 flex flex-col sm:flex-row sm:justify-between sm:items-start">
                   <span className="mb-1 sm:mb-0">
-                    <span className="text-[#5879d8] mr-1">{v.cantidad}x</span> {v.producto} - {v.presentacion}
+                    <span className="text-brand-blue mr-1">{v.cantidad}x</span> {v.producto} - {v.presentacion}
                   </span>
-                  <span className="text-[#e24c04] text-base">${v.total.toLocaleString()}</span>
+                  <span className="text-brand-orange text-base">${v.total.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between items-end text-gray-500 mt-2 mb-2 pb-2 border-b border-gray-50">
                   <div>
                     <p className="text-xs font-semibold text-gray-600">{v.ubicacion}</p>
                   </div>
-                  <span className="px-2 py-0.5 bg-gray-50 border border-gray-200 rounded text-[10px] uppercase font-bold text-[#5879d8]">{v.medioPago}</span>
+                  <span className="px-2 py-0.5 bg-gray-50 border border-gray-200 rounded text-[10px] uppercase font-bold text-brand-blue">{v.medioPago}</span>
                 </div>
                 {(v.cliente || v.telefono || v.notas) && (
-                  <div className="bg-[#bda9e5]/10 p-2.5 rounded-lg text-xs text-gray-600 mt-2 border border-[#bda9e5]/20">
+                  <div className="bg-brand-lilac/10 p-2.5 rounded-lg text-xs text-gray-600 mt-2 border border-brand-lilac/20">
                     {v.cliente && (
                       <div className="flex items-center mb-1 font-semibold text-gray-700">
-                        <UserCircle2 size={14} className="mr-1.5 text-[#bda9e5]" /> {v.cliente}{' '}
+                        <UserCircle2 size={14} className="mr-1.5 text-brand-lilac" /> {v.cliente}{' '}
                         {v.telefono && <span className="font-normal text-gray-500 ml-1">({v.telefono})</span>}
                       </div>
                     )}

@@ -25,14 +25,14 @@ export function Dashboard({ inventario, ventas }: DashboardProps) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-        <KpiCard title="Ventas de Hoy" value={`$${ventasHoy.toLocaleString()}`} icon={<BarChart3 size={80} />} color="bg-[#5879d8]" />
-        <KpiCard title="Total Unidades en Stock" value={totalItems} icon={<Package size={80} />} color="bg-[#bda9e5]" textColor="text-gray-800" />
-        <KpiCard title="Alertas de Vencimiento" value={alertas.length} icon={<AlertCircle size={80} />} color="bg-[#e24c04]" subtitle="Lotes próximos a vencer" />
+        <KpiCard title="Ventas de Hoy" value={`$${ventasHoy.toLocaleString()}`} icon={<BarChart3 size={80} />} color="bg-brand-blue" />
+        <KpiCard title="Total Unidades en Stock" value={totalItems} icon={<Package size={80} />} color="bg-brand-lilac" textColor="text-gray-800" />
+        <KpiCard title="Alertas de Vencimiento" value={alertas.length} icon={<AlertCircle size={80} />} color="bg-brand-orange" subtitle="Lotes próximos a vencer" />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl shadow-sm p-5 md:p-6 border border-gray-100">
           <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center">
-            <Banknote size={20} className="mr-2 text-[#5879d8]" /> Resumen Caja (Hoy)
+            <Banknote size={20} className="mr-2 text-brand-blue" /> Resumen Caja (Hoy)
           </h3>
           <div className="space-y-3">
             {MEDIOS_PAGO.map((medio) => (
@@ -49,7 +49,7 @@ export function Dashboard({ inventario, ventas }: DashboardProps) {
           </div>
         </div>
         <div className="bg-white rounded-xl shadow-sm p-5 md:p-6 border border-gray-100 overflow-hidden">
-          <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center text-[#e24c04]">
+          <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center text-brand-orange">
             <AlertCircle size={20} className="mr-2" /> Prioridad (PEPS)
           </h3>
           <div className="max-h-64 overflow-y-auto pr-2">
@@ -66,7 +66,7 @@ export function Dashboard({ inventario, ventas }: DashboardProps) {
                       </p>
                     </div>
                     <div className="text-right whitespace-nowrap ml-2">
-                      <p className="text-sm font-bold text-[#e24c04]">Vence: {a.vencimiento}</p>
+                      <p className="text-sm font-bold text-brand-orange">Vence: {a.vencimiento}</p>
                       <p className="text-xs text-gray-600">{a.cantidad} unds disp.</p>
                     </div>
                   </li>

@@ -8,6 +8,7 @@ import { Traslados } from './components/Traslados';
 import { Usuarios } from './components/Usuarios';
 import { NavItem, NavItemMobile } from './components/common';
 import type { Usuario, ItemInventario, Venta } from './types';
+import logoMonoWhite from './assets/brand/logo/logo-mono-white.png';
 
 type Tab = 'dashboard' | 'ventas' | 'inventario' | 'traslados' | 'usuarios';
 
@@ -48,17 +49,13 @@ export default function App() {
 
   return (
     <div className="flex flex-col md:flex-row h-screen font-sans overflow-hidden">
-      <aside className="hidden md:flex w-64 bg-[#1a1a24] text-white flex-col shadow-xl z-20">
+      <aside className="hidden md:flex w-64 bg-brand-navy text-white flex-col shadow-xl z-20">
         <div className="p-6 flex flex-col items-center border-b border-white/10 bg-black">
           <div className="w-full flex justify-center mb-4">
-            <span className="text-[#5879d8] font-bold text-3xl tracking-tighter" style={{ fontFamily: 'comic sans ms, cursive' }}>
-              Bonito
-              <br />
-              Cielo
-            </span>
+            <img src={logoMonoWhite} alt="Bonito Cielo" className="h-14 object-contain" />
           </div>
           <div className="flex items-center space-x-2 bg-white/10 px-3 py-1 rounded-full w-full justify-center">
-            <User size={14} className="text-[#e2a9ef]" />
+            <User size={14} className="text-brand-pink" />
             <span className="text-sm font-medium text-gray-300 truncate">{currentUser.nombre}</span>
           </div>
         </div>
@@ -84,10 +81,10 @@ export default function App() {
           <h2 className="text-xl md:text-2xl font-semibold text-gray-800 capitalize">{activeTab}</h2>
           <div className="flex items-center gap-3">
             <div className="hidden md:block text-sm text-gray-500 mr-2">
-              Hola, <span className="font-bold text-[#5879d8]">{currentUser.nombre}</span>
+              Hola, <span className="font-bold text-brand-blue">{currentUser.nombre}</span>
             </div>
-            <div className="hidden sm:flex items-center text-xs md:text-sm font-medium text-gray-500 bg-[#e2a9ef]/20 px-3 py-1.5 md:px-4 md:py-2 rounded-full">
-              <span className="w-2 h-2 rounded-full bg-[#5879d8] mr-2 animate-pulse"></span>
+            <div className="hidden sm:flex items-center text-xs md:text-sm font-medium text-gray-500 bg-brand-pink/20 px-3 py-1.5 md:px-4 md:py-2 rounded-full">
+              <span className="w-2 h-2 rounded-full bg-brand-blue mr-2 animate-pulse"></span>
               Sincronizado
             </div>
             <button onClick={() => setCurrentUser(null)} className="md:hidden flex items-center justify-center p-2 bg-red-50 text-red-500 rounded-full shadow-sm">
@@ -98,7 +95,7 @@ export default function App() {
 
         <div className="p-4 md:p-6 max-w-6xl mx-auto">
           {notificacion && (
-            <div className="mb-6 bg-[#bda9e5] text-[#5879d8] font-semibold p-4 rounded-lg flex items-center shadow-md animate-fade-in-down text-sm md:text-base">
+            <div className="mb-6 bg-brand-lilac text-brand-blue font-semibold p-4 rounded-lg flex items-center shadow-md animate-fade-in-down text-sm md:text-base">
               <CheckCircle2 size={20} className="mr-2 flex-shrink-0" />
               {notificacion}
             </div>
