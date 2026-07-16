@@ -1,4 +1,4 @@
-# Bonito Cielo App - test
+# Bonito Cielo App
 
 MVP de gestión de ventas, inventario, traslados y usuarios para Bonito Cielo Bites, construido con React + TypeScript + Vite.
 
