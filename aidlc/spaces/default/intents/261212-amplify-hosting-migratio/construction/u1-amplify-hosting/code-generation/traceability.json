@@ -1,0 +1,21 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-amplify-hosting",
+  "upstream_ids": ["FR1.1", "FR1.2", "FR1.3", "FR2.1", "FR2.2", "FR2.3", "FR5.1", "NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR2.2", "NFR4.1"],
+  "coverage": [
+    { "id": "FR1.1", "status": "OK", "target": "amplify.yml" },
+    { "id": "FR1.2", "status": "OK", "target": "infra/main.tf" },
+    { "id": "FR1.3", "status": "OK", "target": "infra/variables.tf" },
+    { "id": "FR2.1", "status": "OK", "target": "infra/main.tf" },
+    { "id": "FR2.2", "status": "OK", "target": "infra/backend.tf" },
+    { "id": "FR2.3", "status": "OK", "target": "infra/tests/amplify.tftest.hcl" },
+    { "id": "FR5.1", "status": "Deferred", "target": "La persona lo comprueba tras el primer apply; los pasos están en infra/README.md" },
+    { "id": "NFR1.1", "status": "OK", "target": "infra/variables.tf" },
+    { "id": "NFR1.2", "status": "OK", "target": "infra/variables.tf" },
+    { "id": "NFR1.3", "status": "Deferred", "target": "Bucket con versionado, cifrado y bloqueo de acceso público en infra/bootstrap/main.tf; la política que limita el acceso al rol de la persona y al del pipeline queda pendiente porque el rol lo define U2" },
+    { "id": "NFR1.4", "status": "OK", "target": "infra/backend.tf" },
+    { "id": "NFR2.1", "status": "OK", "target": "infra/tests/amplify.tftest.hcl" },
+    { "id": "NFR2.2", "status": "OK", "target": "infra/main.tf" },
+    { "id": "NFR4.1", "status": "OK", "target": "infra/main.tf" }
+  ]
+}

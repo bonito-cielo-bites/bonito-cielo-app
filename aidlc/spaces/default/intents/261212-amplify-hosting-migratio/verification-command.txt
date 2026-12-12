@@ -1,0 +1,1 @@
+pnpm install --frozen-lockfile && pnpm typecheck && pnpm build && { [ ! -d infra ] || { terraform fmt -check -recursive infra && terraform -chdir=infra init -backend=false && terraform -chdir=infra validate; }; }

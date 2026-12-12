@@ -1,0 +1,9 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-ci-pipeline",
+  "upstream_ids": ["FR3.1", "FR3.2"],
+  "coverage": [
+    { "id": "FR3.1", "status": "OK", "target": ".github/workflows/infra.yml" },
+    { "id": "FR3.2", "status": "OK", "target": ".github/workflows/infra.yml" }
+  ]
+}

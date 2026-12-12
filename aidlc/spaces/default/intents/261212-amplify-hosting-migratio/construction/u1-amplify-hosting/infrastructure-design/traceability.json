@@ -1,0 +1,14 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-amplify-hosting",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR2.2", "NFR4.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "Variables sin valor por defecto en infra/; amplify.yml sin credenciales" },
+    { "id": "NFR1.2", "status": "OK", "target": "Variable del token (efímera o sensible) de Amplify Hosting" },
+    { "id": "NFR1.3", "status": "OK", "target": "Bucket de S3 del estado en infra/bootstrap/" },
+    { "id": "NFR1.4", "status": "OK", "target": "Backend S3 con use_lockfile = true" },
+    { "id": "NFR2.1", "status": "OK", "target": "Sin apply ni plan contra AWS desde la sesión" },
+    { "id": "NFR2.2", "status": "OK", "target": "Recursos declarados en infra/ e infra/bootstrap/" },
+    { "id": "NFR4.1", "status": "OK", "target": "Solo Amplify Hosting y el bucket de S3 del estado" }
+  ]
+}

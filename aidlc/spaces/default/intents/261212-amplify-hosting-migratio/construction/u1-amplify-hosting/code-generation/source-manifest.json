@@ -1,0 +1,23 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-amplify-hosting",
+  "version": 1,
+  "writes": [
+    { "path": "amplify.yml" },
+    { "path": ".gitignore" },
+    { "path": "infra/README.md" },
+    { "path": "infra/versions.tf" },
+    { "path": "infra/variables.tf" },
+    { "path": "infra/main.tf" },
+    { "path": "infra/outputs.tf" },
+    { "path": "infra/backend.tf" },
+    { "path": "infra/.terraform.lock.hcl" },
+    { "path": "infra/tests/amplify.tftest.hcl" },
+    { "path": "infra/bootstrap/versions.tf" },
+    { "path": "infra/bootstrap/variables.tf" },
+    { "path": "infra/bootstrap/main.tf" },
+    { "path": "infra/bootstrap/outputs.tf" },
+    { "path": "infra/bootstrap/.terraform.lock.hcl" },
+    { "path": "infra/bootstrap/tests/bucket.tftest.hcl" }
+  ]
+}
