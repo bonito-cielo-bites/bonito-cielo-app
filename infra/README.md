@@ -21,7 +21,7 @@ Guarda el nombre del bucket; la salida `nombre_bucket` lo repite.
 Crea un token de GitHub con acceso al repositorio (por ejemplo un token de grano fino con permisos de lectura de contenido y administración de webhooks). No lo guardes en un archivo ni en `.zshrc`: guárdalo en el Llavero de macOS, una sola vez (lo pide por pantalla y no queda en el historial):
 
 ```bash
-security add-generic-password -a "$USER" -s bonito-github-token -w
+security add-generic-password -U -a "$USER" -s bonito-github-token -w
 ```
 
 ## 3. Aplicar la infraestructura
