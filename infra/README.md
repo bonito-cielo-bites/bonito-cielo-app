@@ -2,7 +2,7 @@
 
 Terraform crea la aplicación de Amplify y su rama `main` en `us-west-2`. La app queda publicada en una dirección `*.amplifyapp.com`. Amplify construye con `amplify.yml` (Node 20, pnpm 9.15.0) en cada push a `main`.
 
-Requisitos: Terraform 1.10 o superior y credenciales de AWS propias en tu computador. Estos pasos los ejecutas tú; ninguna sesión automatizada toca la cuenta.
+Requisitos: Terraform 1.17 o superior (el workflow usa 1.17.3) y credenciales de AWS propias en tu computador. Estos pasos los ejecutas tú; ninguna sesión automatizada toca la cuenta.
 
 ## 1. Crear el bucket del estado (una sola vez)
 
