@@ -26,8 +26,8 @@ Haz los pasos en este orden; cada uno depende del anterior.
 
 - [ ] 1. Tener una cuenta de AWS y credenciales propias en la terminal (`aws sts get-caller-identity` responde). No las pegues en el chat.
 - [ ] 2. Crear el bucket del estado: `infra/README.md`, sección 1 (`infra/bootstrap/`). Guarda el nombre del bucket.
-- [ ] 3. Crear el token de GitHub (sección 2 del README) y guardarlo en un gestor de contraseñas; no en un archivo del repo.
-- [ ] 4. Primer `terraform apply` de `infra/` a mano (sección 3 del README), con `TF_VAR_github_token` solo en esa sesión de la terminal.
+- [ ] 3. Crear el token de GitHub (sección 2 del README) y guardarlo en el Llavero de macOS con `security add-generic-password -a "$USER" -s bonito-github-token -w`; no en un archivo, ni en `.env`, ni en `.zshrc`.
+- [ ] 4. Primer `apply` de `infra/` a mano (sección 3 del README) con `scripts/tf.sh init`, `plan` y `apply`: el script lee el token del Llavero solo para ese comando.
 - [ ] 5. Primer build en la consola de Amplify y comprobar la URL, con `laura` y `cafeto1` (sección 4). Con esto se cierra FR5.1.
 - [ ] 6. Crear el proveedor OIDC y el rol del pipeline (README, sección Pipeline, pasos 1 a 3).
 - [ ] 7. Crear las variables `AWS_ROLE_ARN`, `TF_STATE_BUCKET`, `TF_STATE_KEY` y el secreto `AMPLIFY_GITHUB_TOKEN` en GitHub (pasos 4 y 5).

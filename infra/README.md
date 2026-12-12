@@ -18,26 +18,24 @@ Guarda el nombre del bucket; la salida `nombre_bucket` lo repite.
 
 ## 2. Conectar GitHub
 
-Crea un token de GitHub con acceso al repositorio (por ejemplo un token de grano fino con permisos de lectura de contenido y administración de webhooks). No lo guardes en ningún archivo.
+Crea un token de GitHub con acceso al repositorio (por ejemplo un token de grano fino con permisos de lectura de contenido y administración de webhooks). No lo guardes en un archivo ni en `.zshrc`: guárdalo en el Llavero de macOS, una sola vez (lo pide por pantalla y no queda en el historial):
+
+```bash
+security add-generic-password -a "$USER" -s bonito-github-token -w
+```
 
 ## 3. Aplicar la infraestructura
 
-El token se aporta con una variable de entorno válida solo en esa sesión de la terminal:
+`scripts/tf.sh` lee el token del Llavero y lo pasa a Terraform solo para ese comando, sin exportarlo ni imprimirlo:
 
 ```bash
-cd infra
-export TF_VAR_github_token='<tu-token>'
-export TF_VAR_repositorio='https://github.com/bonito-cielo-bites/bonito-cielo-app'
-
-terraform init \
+scripts/tf.sh init \
   -backend-config='bucket=<nombre-del-bucket>' \
   -backend-config='key=amplify/terraform.tfstate' \
   -backend-config='region=us-west-2'
 
-terraform plan
-terraform apply
-
-unset TF_VAR_github_token
+scripts/tf.sh plan
+scripts/tf.sh apply
 ```
 
 El token es una variable sensible (el proveedor de AWS no admite variables efímeras en Amplify), así que queda en el estado, protegido por el bucket privado, cifrado y versionado. Rota el token si sospechas exposición.
