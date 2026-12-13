@@ -1,0 +1,1 @@
+"Refactor pequeño como MVP muy corto: cambiar bonito-cielo-app para que el despliegue use AWS Amplify Hosting en vez de Vercel, y verificar cómo se haría el despliegue. No borrar lo relacionado con Vercel; actualizarlo para que funcione con Amplify."

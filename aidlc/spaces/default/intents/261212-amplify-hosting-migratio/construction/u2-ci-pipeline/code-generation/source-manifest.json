@@ -1,0 +1,9 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-ci-pipeline",
+  "version": 1,
+  "writes": [
+    { "path": ".github/workflows/infra.yml" },
+    { "path": "infra/README.md" }
+  ]
+}

@@ -58,11 +58,15 @@
 <!-- Format: - NEVER [behavior] (affirmed [date]) -->
 <!-- Example: - NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
 
+- NEVER desplegar ni tocar la cuenta de AWS desde la sesión de Claude, a menos que la persona lo haga directamente. (affirmed 2026-12-12)
+
 ## Mandated
 
 <!-- Populated by practices-discovery affirmation gate. -->
 <!-- Format: - ALWAYS [behavior] (affirmed [date]) -->
 <!-- Example: - ALWAYS use Result<T,E> for fallible operations in service layer (affirmed 2026-05-17) -->
+
+- ALWAYS aplicar todo cambio de infraestructura mediante Terraform, bajo un enfoque GitOps. (affirmed 2026-12-12)
 
 ## Corrections
 

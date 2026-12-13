@@ -1,0 +1,9 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-docker",
+  "upstream_ids": ["FR4.1", "FR4.2"],
+  "coverage": [
+    { "id": "FR4.1", "status": "OK", "target": "docker-compose.yml" },
+    { "id": "FR4.2", "status": "OK", "target": "Dockerfile" }
+  ]
+}

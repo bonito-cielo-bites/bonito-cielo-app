@@ -1,0 +1,13 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-docker",
+  "version": 1,
+  "writes": [
+    { "path": "Dockerfile" },
+    { "path": "Dockerfile.dev" },
+    { "path": "docker-compose.yml" },
+    { "path": ".dockerignore" },
+    { "path": "docker/nginx.conf" },
+    { "path": "docker/tests/verificar-imagen.sh" }
+  ]
+}

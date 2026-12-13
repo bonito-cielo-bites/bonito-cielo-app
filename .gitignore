@@ -5,6 +5,13 @@ dist
 .pnpm-store
 *.tsbuildinfo
 
+# Terraform (.terraform.lock.hcl sí se versiona)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+
 # BEGIN AI-DLC:gitignore
 # AI-DLC: local working files
 aidlc/active-space

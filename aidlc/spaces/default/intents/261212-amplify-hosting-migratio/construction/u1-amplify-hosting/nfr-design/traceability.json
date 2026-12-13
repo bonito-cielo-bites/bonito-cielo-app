@@ -1,0 +1,14 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-amplify-hosting",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR2.2", "NFR4.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "SD1" },
+    { "id": "NFR1.2", "status": "OK", "target": "SD2, SD3" },
+    { "id": "NFR1.3", "status": "OK", "target": "SD4" },
+    { "id": "NFR1.4", "status": "OK", "target": "SD5" },
+    { "id": "NFR2.1", "status": "OK", "target": "SD6" },
+    { "id": "NFR2.2", "status": "OK", "target": "SD7" },
+    { "id": "NFR4.1", "status": "OK", "target": "SD8" }
+  ]
+}
