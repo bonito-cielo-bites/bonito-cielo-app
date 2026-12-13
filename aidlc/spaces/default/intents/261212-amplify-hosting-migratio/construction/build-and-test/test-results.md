@@ -1,6 +1,6 @@
 # Resultados de pruebas
 
-Ejecutado el 2026-12-12 desde la raíz del proyecto, sin credenciales y sin tocar AWS. Estado de la construcción: correcta. Estado de las pruebas: todas las ejecutadas pasan; 6 comprobaciones de imagen no se ejecutaron.
+Ejecutado el 2026-12-12 desde la raíz del proyecto, sin credenciales y sin tocar AWS. Estado de la construcción: correcta. Estado de las pruebas: todas las ejecutadas pasan, incluidas las 6 de la imagen.
 
 ## 1. Construcción de la aplicación
 
@@ -33,16 +33,24 @@ Ejecutado el 2026-12-12 desde la raíz del proyecto, sin credenciales y sin toca
 | 5 revisiones estáticas (sin `latest`, `frozen-lockfile`, servicio de desarrollo, perfil `prod` con 8080, `.dockerignore`) | 0 | Pasan |
 | `docker compose config -q` y `docker compose --profile prod config -q` | 0 | Válidos |
 | `sh -n docker/tests/verificar-imagen.sh` | 0 | Sintaxis válida |
-| `sh docker/tests/verificar-imagen.sh` (6 comprobaciones de imagen) | no ejecutado | `docker version` falla: "Cannot connect to the Docker daemon at unix:///Users/juanfe/.docker/run/docker.sock". No se inició Docker ni se instaló nada |
+| `sh docker/tests/verificar-imagen.sh` (6 comprobaciones de imagen) | 0 | Las 6 pasan (ejecutado al retomar, con Docker activo): la imagen se construye, `/` y una ruta inexistente responden 200, el proceso corre con uid 101, solo se sirve `dist/`, escucha en 8080 |
+
+El primer intento quedó detenido en `docker-credential-desktop get` (Docker esperando el Llavero). Se detuvo y se repitió con `DOCKER_CONFIG` temporal sin almacén de credenciales; las imágenes son públicas. La configuración de Docker de la persona no se cambió.
 
 ## 5. Integración
 
 Las 3 fronteras comprobables aquí pasan (parámetros del estado, variables de Terraform, Node y pnpm de `amplify.yml`). Ver `integration-test-instructions.md`.
 
+## Fallo aceptado por la persona
+
+La persona eligió "Accept failure" (2026-12-12). Quedan sin cumplir o sin verificar: T10 (cobertura no medible), T12 (URL y logins, tras el primer `apply`), T13 (política del bucket) y T14 (token en el estado). Ningún umbral se bajó ni se desactivó. No hubo loop-back (0 de 3).
+
 ## 6. Totales
 
 - Pruebas de `terraform test`: 10 pasan, 0 fallan, 0 omitidas.
 - Comprobaciones estáticas y de integración ejecutadas: todas pasan.
-- No ejecutadas: 6 comprobaciones de la imagen (Docker apagado).
+- Imagen de Docker: 6 comprobaciones pasan.
+- Al retomar, Terraform 1.17.3 (`required_version >= 1.17`): `fmt`, `validate` y `test` pasan (6 y 4). El Terraform local 1.15.5 ya no cumple el requisito, así que se usó un binario 1.17.3 verificado por SHA256 en una carpeta temporal.
+- Después de la revisión de las unidades cambiaron, a pedido de la persona: el token en los pasos del workflow, `scripts/tf.sh`, `-U` del Llavero y Terraform 1.17.3.
 - Cobertura de líneas: no medible, no se reporta porcentaje.
 - `src/` sin cambios (`git diff -- src` vacío).

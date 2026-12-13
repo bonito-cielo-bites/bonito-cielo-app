@@ -4,6 +4,6 @@
   "upstream_ids": ["FR4.1", "FR4.2"],
   "coverage": [
     { "id": "FR4.1", "status": "OK", "target": "docker-compose.yml" },
-    { "id": "FR4.2", "status": "Deferred", "target": "Dockerfile y docker/nginx.conf están escritos, pero la imagen no se construyó ni se probó porque el demonio de Docker no estaba activo; falta ejecutar sh docker/tests/verificar-imagen.sh" }
+    { "id": "FR4.2", "status": "OK", "target": "Dockerfile" }
   ]
 }

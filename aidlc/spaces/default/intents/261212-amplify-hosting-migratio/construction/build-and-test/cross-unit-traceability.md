@@ -1,6 +1,6 @@
 # Trazabilidad entre unidades
 
-Veredicto: **Fail**. Cinco requisitos no están cubiertos por un archivo construido, según `aidlc engine sensor-traceability --stage build-and-test`.
+Veredicto: **Fail**. Cuatro requisitos no están cubiertos por un archivo construido, según `aidlc engine sensor-traceability --stage build-and-test`.
 
 | ID | Cubierto | Unidad | Archivo |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Veredicto: **Fail**. Cinco requisitos no están cubiertos por un archivo constru
 | FR3.1 | Sí | u2-ci-pipeline | `.github/workflows/infra.yml` |
 | FR3.2 | Sí | u2-ci-pipeline | `.github/workflows/infra.yml` |
 | FR4.1 | Sí | u3-docker | `docker-compose.yml` |
-| FR4.2 | No | u3-docker | `Dockerfile` y `docker/nginx.conf` existen, pero la imagen no se construyó ni se probó (Deferred) |
+| FR4.2 | Sí | u3-docker | `Dockerfile` (imagen construida y probada) |
 | FR5.1 | No | ninguna | La verifica la persona tras el primer `apply` |
 | FR6.1 | Sí (N/A) | las tres unidades | Restricción que se comprueba en el build de cada unidad; `src/` sin cambios |
 | NFR1 | No | u1-amplify-hosting | NFR1.1, NFR1.2 y NFR1.4 cubiertos; NFR1.3 (política del bucket) no construido |
@@ -24,7 +24,6 @@ Veredicto: **Fail**. Cinco requisitos no están cubiertos por un archivo constru
 
 ## Elementos descubiertos que hay que decir en la aprobación
 
-- FR4.2: falta ejecutar la imagen con el demonio de Docker activo.
 - FR5.1: depende de la persona.
 - NFR1.3: falta la política del bucket de estado (depende del rol del pipeline).
 - NFR3 y NFR5: faltan en la trazabilidad por archivo; el cumplimiento está evidenciado en `test-results.md`.

@@ -10,15 +10,14 @@ Actualizado: 2026-12-12.
 |---|---|
 | Código de `amplify.yml`, `infra/`, `infra/bootstrap/` (U1) | Hecho y aprobado |
 | Workflow de GitHub Actions (U2) | Hecho y aprobado; falta fijar acciones por SHA |
-| Dockerfile de producción y compose (U3) | Escrito; la imagen no se ha construido (Docker apagado) |
-| Todo lo anterior | Sin commit remoto: PR #3 solo tiene la instalación de AI-DLC |
+| Dockerfile de producción y compose (U3) | Hecho; la imagen pasa sus 6 comprobaciones |
+| CI de pull requests (`ci.yml`: app, Terraform, Docker) | Escrita; nunca ejecutada en GitHub |
+| Publicación | PR #3 fusionado (solo AI-DLC); PR #4 abierto con la migración |
 | Cuenta de AWS y todos los pasos de abajo | Pendiente (tuyos) |
 
-## Cuando actives Docker (5 minutos)
+Antes de los pasos: `brew upgrade terraform` (el repositorio pide 1.17 o superior).
 
-- [ ] Iniciar Docker Desktop.
-- [ ] Avisar a Claude, o ejecutar `sh docker/tests/verificar-imagen.sh`. Si falla por la etiqueta, hay que ajustar `nginxinc/nginx-unprivileged:1.28.0-alpine` en `Dockerfile`.
-- [ ] Retomar el flujo con `/aidlc --resume` (queda en Build and Test).
+Después de que la CI corra una vez en GitHub, marca los jobs `App`, `Terraform` y `Docker` como obligatorios en la protección de la rama `main` (Settings, Branches).
 
 ## Cuando estés en el computador con AWS
 
